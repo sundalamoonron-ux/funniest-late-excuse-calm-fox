@@ -10,7 +10,7 @@ import sys
 
 EXCUSE = (
     "Sorry I'm late \u2014 a pigeon stole my car keys, flew to the roof, "
-    "and won't give them back until I pay the ransom in breadcrumbs."
+    "and is holding them hostage until I pay a ransom in breadcrumbs."
 )
 
 GATE_MIN = 1
@@ -32,6 +32,9 @@ def main() -> int:
         return 1
     if EXCUSE.count(".") != 1 or not EXCUSE.endswith("."):
         print("gate failed: excuse must be exactly one sentence", file=sys.stderr)
+        return 1
+    if "\n" in EXCUSE or "\r" in EXCUSE:
+        print("gate failed: excuse must be a single line", file=sys.stderr)
         return 1
 
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
